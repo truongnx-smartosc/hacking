@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Player 2 - TV Control Hacking</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="player2-theme">
+    <div class="cyberpunk-bg"></div>
+    <div class="scanline"></div>
+
+    <!-- Toggle Navigation Button -->
+    <button
+      class="nav-toggle"
+      onclick="toggleNav()"
+      title="Show/Hide Controls (Press H)"
+    >
+      <span class="nav-toggle-icon">☰</span>
+    </button>
+
+    <!-- Navigation Controls -->
+    <div class="nav-controls" id="navControls">
+      <button class="nav-btn" onclick="showScreen('takeover')">
+        Chiếm Quyền
+      </button>
+      <button class="nav-btn" onclick="showScreen('select')">Chọn Video</button>
+      <button class="nav-btn" onclick="showScreen('attacked')">
+        Bị Tấn Công
+      </button>
+      <button class="nav-btn" onclick="showScreen('loading')">
+        Đang Chiếm Lại
+      </button>
+    </div>
+
+    <!-- Screen 1: Takeover Success -->
+    <div id="takeover" class="screen active">
+      <div class="glitch-container">
+        <h1 class="glitch" data-text="TV CONTROL ACQUIRED">
+          TV CONTROL ACQUIRED
+        </h1>
+      </div>
+
+      <div class="hack-panel">
+        <div class="panel-header">
+          <span class="status-indicator success"></span>
+          <span>CONNECTION ESTABLISHED</span>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="label">Target Device:</span>
+            <span class="value neon-cyan">Samsung Smart TV</span>
+          </div>
+          <div class="info-item">
+            <span class="label">IP Address:</span>
+            <span class="value neon-magenta">192.168.1.99</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Connection:</span>
+            <span class="value neon-green">SECURED</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Control Level:</span>
+            <span class="value neon-yellow">FULL ACCESS</span>
+          </div>
+        </div>
+
+        <div class="terminal">
+          <div class="terminal-header">
+            <span>SYSTEM LOGS</span>
+            <span class="blink">█</span>
+          </div>
+          <div class="terminal-body">
+            <p>
+              <span class="timestamp">[21:18:22]</span>
+              <span class="neon-cyan">INFO:</span> Scanning network devices...
+            </p>
+            <p>
+              <span class="timestamp">[21:18:25]</span>
+              <span class="neon-yellow">WARN:</span> Target detected at
+              192.168.1.99
+            </p>
+            <p>
+              <span class="timestamp">[21:18:28]</span>
+              <span class="neon-cyan">INFO:</span> Initiating handshake
+              protocol...
+            </p>
+            <p>
+              <span class="timestamp">[21:18:31]</span>
+              <span class="neon-magenta">EXEC:</span> Exploiting vulnerability
+              in Player 1's connection...
+            </p>
+            <p>
+              <span class="timestamp">[21:18:35]</span>
+              <span class="neon-green">SUCCESS:</span> Access granted! TV
+              control seized!
+            </p>
+            <p>
+              <span class="timestamp">[21:18:36]</span>
+              <span class="neon-cyan">INFO:</span> Loading YouTube control
+              interface...
+            </p>
+          </div>
+        </div>
+
+        <div class="progress-section">
+          <div class="progress-label">
+            <span>Control Strength</span>
+            <span class="neon-green">100%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 2: Video Selection -->
+    <div id="select" class="screen">
+      <div class="glitch-container">
+        <h1 class="glitch" data-text="SELECT YOUR VIDEO">SELECT YOUR VIDEO</h1>
+      </div>
+
+      <div class="video-panel">
+        <div class="panel-header">
+          <span class="status-indicator success"></span>
+          <span>YOUTUBE CONTROLLER - PLAYER 2</span>
+        </div>
+
+        <div class="video-container">
+          <!-- Fake YouTube Player with Real Thumbnail -->
+          <div class="youtube-player">
+            <!-- Real YouTube Thumbnail -->
+            <img
+              src="https://i.ytimg.com/vi/H0MBNmbs_I0/maxresdefault.jpg"
+              alt="Video Thumbnail"
+              style="
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+              "
+            />
+
+            <!-- Play Button Overlay -->
+            <div class="play-button-overlay">
+              <svg viewBox="0 0 68 48" width="68" height="48">
+                <path
+                  d="M66.52,7.74c-0.78-2.93-2.49-5.41-5.42-6.19C55.79,.13,34,0,34,0S12.21,.13,6.9,1.55 C3.97,2.33,2.27,4.81,1.48,7.74C0.06,13.05,0,24,0,24s0.06,10.95,1.48,16.26c0.78,2.93,2.49,5.41,5.42,6.19 C12.21,47.87,34,48,34,48s21.79-0.13,27.1-1.55c2.93-0.78,4.64-3.26,5.42-6.19C67.94,34.95,68,24,68,24S67.94,13.05,66.52,7.74z"
+                  fill="#f00"
+                ></path>
+                <path d="M 45,24 27,14 27,34" fill="#fff"></path>
+              </svg>
+            </div>
+
+            <!-- Video Controls -->
+            <div class="video-controls">
+              <div class="progress-bar-video">
+                <div class="progress-played" style="width: 0%"></div>
+              </div>
+              <div class="controls-row">
+                <button class="control-btn">▶</button>
+                <span class="time-display">0:00 / 4:15</span>
+                <button class="control-btn">🔊</button>
+                <button class="control-btn">⚙️</button>
+                <button class="control-btn">⛶</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="cast-btn neon-btn" onclick="startStreaming()">
+          <span class="btn-icon">▶</span>
+          STREAM TO TV NOW
+        </button>
+      </div>
+    </div>
+
+    <!-- Screen 3: Under Attack -->
+    <div id="attacked" class="screen">
+      <div class="glitch-container">
+        <h1 class="glitch-hard" data-text="⚠ INTRUSION DETECTED ⚠">
+          ⚠ INTRUSION DETECTED ⚠
+        </h1>
+      </div>
+
+      <div class="attack-panel">
+        <div class="panel-header danger">
+          <span class="status-indicator danger blink-fast"></span>
+          <span>SECURITY BREACH IN PROGRESS</span>
+        </div>
+
+        <div class="alert-grid">
+          <div class="alert-card">
+            <div class="alert-icon">⚠</div>
+            <div class="alert-label">Hostile Connection</div>
+            <div class="alert-value neon-red">ACTIVE</div>
+          </div>
+          <div class="alert-card">
+            <div class="alert-icon">🔓</div>
+            <div class="alert-label">Access Level</div>
+            <div class="alert-value neon-yellow">COMPROMISED</div>
+          </div>
+          <div class="alert-card">
+            <div class="alert-icon">👤</div>
+            <div class="alert-label">Attacker IP</div>
+            <div class="alert-value neon-magenta">192.168.1.77</div>
+          </div>
+          <div class="alert-card">
+            <div class="alert-icon">⏱</div>
+            <div class="alert-label">Time to Override</div>
+            <div class="alert-value neon-red countdown">04:28</div>
+          </div>
+        </div>
+
+        <div class="terminal attack-log">
+          <div class="terminal-header">
+            <span>THREAT ANALYSIS</span>
+            <span class="blink-fast">█</span>
+          </div>
+          <div class="terminal-body">
+            <p>
+              <span class="timestamp">[21:20:15]</span>
+              <span class="neon-red">ALERT:</span> Unauthorized access attempt
+              detected!
+            </p>
+            <p>
+              <span class="timestamp">[21:20:17]</span>
+              <span class="neon-yellow">WARN:</span> Player 1 launching
+              counter-attack...
+            </p>
+            <p>
+              <span class="timestamp">[21:20:19]</span>
+              <span class="neon-red">CRITICAL:</span> Your control is being
+              challenged!
+            </p>
+            <p>
+              <span class="timestamp">[21:20:22]</span>
+              <span class="neon-magenta">EXEC:</span> Defense protocols
+              failing...
+            </p>
+            <p>
+              <span class="timestamp">[21:20:25]</span>
+              <span class="neon-red">ALERT:</span> Connection stability: 38% and
+              dropping!
+            </p>
+            <p>
+              <span class="timestamp">[21:20:28]</span>
+              <span class="neon-yellow">WARN:</span> Emergency countermeasures
+              required!
+            </p>
+          </div>
+        </div>
+
+        <div class="progress-section">
+          <div class="progress-label">
+            <span>Control Remaining</span>
+            <span class="neon-red pulse">38%</span>
+          </div>
+          <div class="progress-bar danger">
+            <div class="progress-fill danger-fill" style="width: 38%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen 4: Loading/Retaking Control -->
+    <div id="loading" class="screen">
+      <div class="glitch-container">
+        <h1 class="glitch" data-text="INITIATING COUNTER-ATTACK">
+          INITIATING COUNTER-ATTACK
+        </h1>
+      </div>
+
+      <div class="loading-panel">
+        <div class="panel-header">
+          <span class="status-indicator warning blink"></span>
+          <span>CONTROL RECOVERY IN PROGRESS</span>
+        </div>
+
+        <div class="loading-animation">
+          <div class="cyber-spinner"></div>
+          <div class="loading-text neon-cyan">RECLAIMING TV ACCESS...</div>
+        </div>
+
+        <div class="operation-steps">
+          <div class="step completed">
+            <span class="step-icon">✓</span>
+            <span class="step-label">Analyzing attack vector</span>
+            <span class="step-status neon-green">DONE</span>
+          </div>
+          <div class="step completed">
+            <span class="step-icon">✓</span>
+            <span class="step-label">Deploying countermeasures</span>
+            <span class="step-status neon-green">DONE</span>
+          </div>
+          <div class="step active">
+            <span class="step-icon blink">⟳</span>
+            <span class="step-label">Bypassing attacker's firewall</span>
+            <span class="step-status neon-cyan">IN PROGRESS</span>
+          </div>
+          <div class="step pending">
+            <span class="step-icon">○</span>
+            <span class="step-label">Re-establishing secure connection</span>
+            <span class="step-status">PENDING</span>
+          </div>
+          <div class="step pending">
+            <span class="step-icon">○</span>
+            <span class="step-label">Restoring full control</span>
+            <span class="step-status">PENDING</span>
+          </div>
+        </div>
+
+        <div class="progress-section">
+          <div class="progress-label">
+            <span>Recovery Progress</span>
+            <span class="neon-yellow">72%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill loading-fill" style="width: 72%"></div>
+          </div>
+        </div>
+
+        <div class="eta-display">
+          <span class="label">Estimated Time:</span>
+          <span class="value neon-magenta">00:12</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
